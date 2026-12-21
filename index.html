@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindPulse — Student Mental Wellbeing Check-In</title>
+  <meta name="description" content="A calm, friendly digital habits and mental wellbeing check-in designed for students." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Serene Dark Navy Ambient Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-wash"></div>
+  </div>
+
+  <!-- Clean Consumer Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 12h4l2.5-6.5L13.5 19l2.5-7H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <span class="brand-name">MindPulse</span>
+            <span class="brand-pill">Wellbeing</span>
+          </div>
+          <p class="brand-sub">Personal Digital Habits &amp; Mental Wellbeing Check-In</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="service-indicator" id="serviceBadge" aria-live="polite">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusText">Connecting...</span>
+        </div>
+
+        <!-- Theme Switcher -->
+        <button type="button" id="themeToggle" class="icon-btn" title="Switch Dark / Light Appearance" aria-label="Switch Dark / Light Appearance">
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- Welcoming Hero Section -->
+    <section class="hero-strip">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>2-Minute Student Wellbeing Check-In</span>
+        </div>
+        <h1>See how your daily habits support <span class="accent-text">your wellbeing</span>.</h1>
+        <p class="hero-desc">
+          Share a quick snapshot of your screen habits, sleep, study hours, and stress level to get your personal wellbeing score and habit balance insights.
+        </p>
+      </div>
+
+      <div class="preset-dock">
+        <span class="preset-label">Try a Sample Routine</span>
+        <div class="preset-buttons">
+          <button type="button" class="preset-chip" data-preset="thriving">
+            <span class="chip-dot dot-teal"></span>
+            Rested &amp; Balanced
+          </button>
+          <button type="button" class="preset-chip active" data-preset="balanced">
+            <span class="chip-dot dot-purple"></span>
+            Everyday Student
+          </button>
+          <button type="button" class="preset-chip" data-preset="overloaded">
+            <span class="chip-dot dot-rose"></span>
+            Heavy Screen Week
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Check-In & Results Workspace -->
+    <div class="workspace-grid">
+      <!-- LEFT: Friendly Check-In Form -->
+      <section class="form-column">
+        <form id="predictionForm" novalidate>
+          <!-- Section 1: About You -->
+          <article class="wellness-card form-section">
+            <div class="section-head">
+              <div class="section-title-group">
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="6.5" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M4 16.5c0-2.8 2.7-4.5 6-4.5s6 1.7 6 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="step-tag">Step 1 of 3</span>
+                  <h2>About You</h2>
+                  <p>A few quick details to tailor your wellbeing comparison</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-grid two-col">
+              <!-- Age -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label for="ageRange">Your Age</label>
+                  <div class="value-badge-group">
+                    <span class="helper-hint" id="ageCohortHint">Student age (18–24)</span>
+                    <div class="num-unit-wrap">
+                      <input type="number" id="ageInput" name="Age" min="10" max="100" step="1" value="21" class="num-pill" aria-label="Age numeric input" />
+                      <span class="unit">yrs</span>
+                    </div>
+                  </div>
+                </div>
+                <input type="range" id="ageRange" min="10" max="100" step="1" value="21" class="modern-slider" />
+                <div class="range-scale"><span>10</span><span>18–24</span><span>100</span></div>
+              </div>
+
+              <!-- Country -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label for="countrySelect">Where You Live</label>
+                </div>
+                <div class="select-wrap">
+                  <select id="countrySelect" name="Country" class="modern-select" aria-label="Country"></select>
+                  <svg class="select-caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="quick-countries" aria-label="Popular countries quick pick">
+                  <button type="button" class="micro-pill" data-country="India">India</button>
+                  <button type="button" class="micro-pill" data-country="USA">USA</button>
+                  <button type="button" class="micro-pill" data-country="UK">UK</button>
+                  <button type="button" class="micro-pill" data-country="Canada">Canada</button>
+                  <button type="button" class="micro-pill" data-country="Other">Other</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-grid two-col mt-gap">
+              <!-- Gender -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label>Gender</label>
+                </div>
+                <div class="segmented-control" role="radiogroup" aria-label="Gender" data-field="Gender">
+                  <button type="button" class="seg-btn active" data-value="Male">Male</button>
+                  <button type="button" class="seg-btn" data-value="Female">Female</button>
+                </div>
+              </div>
+
+              <!-- Academic Level -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label>Current Study Stage</label>
+                </div>
+                <div class="segmented-control" role="radiogroup" aria-label="Academic Level" data-field="Academic_Level">
+                  <button type="button" class="seg-btn" data-value="High School">High School</button>
+                  <button type="button" class="seg-btn active" data-value="Undergraduate">Undergraduate</button>
+                  <button type="button" class="seg-btn" data-value="Graduate">Graduate</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 2: Your Digital Habits -->
+          <article class="wellness-card form-section">
+            <div class="section-head">
+              <div class="section-title-group">
+                <span class="step-icon icon-purple" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <rect x="5.5" y="2.5" width="9" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M9 14.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="step-tag">Step 2 of 3</span>
+                  <h2>Your Digital Habits</h2>
+                  <p>The app you spend the most time on and how often you check your phone</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Most Used Platform -->
+            <div class="field-block">
+              <div class="field-label-row">
+                <label>Favorite Social App</label>
+                <span class="subtle-metric">Pick the one you open most</span>
+              </div>
+              <div class="platform-grid" id="platformGrid" role="radiogroup" aria-label="Most Used Platform">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <!-- Purpose of Use -->
+            <div class="field-block mt-gap">
+              <div class="field-label-row">
+                <label>What Brings You Online Most?</label>
+              </div>
+              <div class="segmented-control four-col" role="radiogroup" aria-label="Purpose Of Use" data-field="Purpose_Of_Use">
+                <button type="button" class="seg-btn active" data-value="Entertainment">Entertainment</button>
+                <button type="button" class="seg-btn" data-value="Education">Education</button>
+                <button type="button" class="seg-btn" data-value="Networking">Networking</button>
+                <button type="button" class="seg-btn" data-value="News">News</button>
+              </div>
+            </div>
+
+            <div class="field-grid two-col mt-gap">
+              <!-- Avg Daily Usage Hours -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label for="usageRange">Daily Screen Time</label>
+                  <div class="value-badge-group">
+                    <span class="zone-tag" id="usageZoneTag">Moderate</span>
+                    <div class="num-unit-wrap">
+                      <input type="number" id="usageInput" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.1" value="4.8" class="num-pill" />
+                      <span class="unit">hrs</span>
+                    </div>
+                  </div>
+                </div>
+                <input type="range" id="usageRange" min="0" max="16" step="0.1" value="4.8" class="modern-slider slider-teal" />
+                <div class="range-scale"><span>0h</span><span>Typical 5h</span><span>16h+</span></div>
+              </div>
+
+              <!-- Daily Unlocks -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label for="unlocksRange">Phone Checks Per Day</label>
+                  <div class="value-badge-group">
+                    <span class="zone-tag" id="unlocksZoneTag">~10.5 / hr</span>
+                    <input type="number" id="unlocksInput" name="Daily_Unlocks" min="0" step="1" value="179" class="num-pill" />
+                  </div>
+                </div>
+                <input type="range" id="unlocksRange" min="0" max="350" step="1" value="179" class="modern-slider slider-purple" />
+                <div class="range-scale"><span>0</span><span>Typical 170</span><span>350+</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 3: Your Daily Lifestyle -->
+          <article class="wellness-card form-section">
+            <div class="section-head">
+              <div class="section-title-group">
+                <span class="step-icon icon-mint" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M10 17s-6-3.9-6-8.4A3.6 3.6 0 0110 6a3.6 3.6 0 016 2.6C16 13.1 10 17 10 17z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="step-tag">Step 3 of 3</span>
+                  <h2>Your Daily Lifestyle</h2>
+                  <p>Rest, study focus, physical movement, and current stress</p>
+                </div>
+              </div>
+              <span class="budget-pill" id="timeBudgetPill">17.1h / 24h</span>
+            </div>
+
+            <div class="field-grid three-col">
+              <!-- Sleep Hours -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label for="sleepRange">Nightly Sleep</label>
+                  <div class="num-unit-wrap">
+                    <input type="number" id="sleepInput" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.1" value="7.1" class="num-pill" />
+                    <span class="unit">hrs</span>
+                  </div>
+                </div>
+                <input type="range" id="sleepRange" min="0" max="14" step="0.1" value="7.1" class="modern-slider slider-emerald" />
+                <div class="range-scale"><span>0h</span><span>Restful 7–9h</span><span>14h</span></div>
+              </div>
+
+              <!-- Study Hours -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label for="studyRange">Daily Study</label>
+                  <div class="num-unit-wrap">
+                    <input type="number" id="studyInput" name="Study_Hours" min="0" max="24" step="0.1" value="4.0" class="num-pill" />
+                    <span class="unit">hrs</span>
+                  </div>
+                </div>
+                <input type="range" id="studyRange" min="0" max="14" step="0.1" value="4.0" class="modern-slider slider-teal" />
+                <div class="range-scale"><span>0h</span><span>Typical 3h</span><span>14h</span></div>
+              </div>
+
+              <!-- Physical Activity Hours -->
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label for="activityRange">Movement &amp; Exercise</label>
+                  <div class="num-unit-wrap">
+                    <input type="number" id="activityInput" name="Physical_Activity_Hours" min="0" max="24" step="0.1" value="1.2" class="num-pill" />
+                    <span class="unit">hrs</span>
+                  </div>
+                </div>
+                <input type="range" id="activityRange" min="0" max="8" step="0.1" value="1.2" class="modern-slider slider-amber" />
+                <div class="range-scale"><span>0h</span><span>Typical 1.7h</span><span>8h</span></div>
+              </div>
+            </div>
+
+            <!-- 24-Hour Daily Balance Bar -->
+            <div class="time-budget-box">
+              <div class="budget-header">
+                <span>Your 24-Hour Routine Balance</span>
+                <span id="budgetWarningText" class="budget-status">6.9h left for meals, rest &amp; hobbies</span>
+              </div>
+              <div class="budget-bar" aria-label="24-hour daily routine bar">
+                <div class="seg seg-sleep" id="barSleep" title="Sleep"></div>
+                <div class="seg seg-study" id="barStudy" title="Study"></div>
+                <div class="seg seg-usage" id="barUsage" title="Social Media"></div>
+                <div class="seg seg-activity" id="barActivity" title="Movement"></div>
+              </div>
+              <div class="budget-legend">
+                <span><i class="dot-c sleep"></i>Sleep <b id="legSleep">7.1h</b></span>
+                <span><i class="dot-c study"></i>Study <b id="legStudy">4.0h</b></span>
+                <span><i class="dot-c usage"></i>Social <b id="legUsage">4.8h</b></span>
+                <span><i class="dot-c activity"></i>Active <b id="legActivity">1.2h</b></span>
+                <span class="free-time"><i class="dot-c free"></i>Free Time <b id="legFree">6.9h</b></span>
+              </div>
+            </div>
+
+            <!-- Stress Level -->
+            <div class="field-block mt-gap">
+              <div class="field-label-row">
+                <label>How Stressed Have You Felt Lately?</label>
+                <span class="subtle-metric" id="stressCohortMean">Moderate day-to-day pressure</span>
+              </div>
+              <div class="segmented-control stress-control" role="radiogroup" aria-label="Stress Level" data-field="Stress_Level">
+                <button type="button" class="seg-btn stress-low" data-value="Low"><span class="s-dot"></span>Low</button>
+                <button type="button" class="seg-btn stress-medium active" data-value="Medium"><span class="s-dot"></span>Medium</button>
+                <button type="button" class="seg-btn stress-high" data-value="High"><span class="s-dot"></span>High</button>
+                <button type="button" class="seg-btn stress-vhigh" data-value="Very High"><span class="s-dot"></span>Very High</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Validation Banner & Submit Bar -->
+          <div id="validationAlert" class="alert-banner hidden" role="alert"></div>
+
+          <div class="submit-bar">
+            <span class="submit-hint">
+              <svg viewBox="0 0 16 16" fill="none" class="icon-xs" aria-hidden="true">
+                <path d="M8 1.8l5 2v3.7c0 3.2-2.1 5.8-5 6.7-2.9-.9-5-3.5-5-6.7V3.8l5-2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M5.8 8.1l1.5 1.5 3-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Private self-check — results appear instantly on the right
+            </span>
+
+            <div class="submit-actions">
+              <button type="button" id="resetBtn" class="btn-secondary">
+                <svg viewBox="0 0 16 16" fill="none" class="icon-xs" aria-hidden="true">
+                  <path d="M3 8a5 5 0 109.2-2.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M12.5 2.6v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Reset
+              </button>
+              <button type="submit" id="predictBtn" class="btn-primary">
+                <span class="btn-content">
+                  <svg viewBox="0 0 20 20" fill="none" class="btn-sparkle" aria-hidden="true">
+                    <path d="M10 2.5l1.6 4.7 4.7 1.6-4.7 1.6L10 15.1l-1.6-4.7-4.7-1.6 4.7-1.6L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                  <span id="predictBtnText">Check My Wellbeing Score</span>
+                </span>
+                <span class="btn-loader hidden" id="predictLoader" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT: Score Display, Habit Radar & Friendly Insights -->
+      <aside class="results-column">
+        <!-- Your Wellbeing Score Card -->
+        <article class="wellness-card score-card" id="scoreCard">
+          <div class="score-card-header">
+            <div>
+              <span class="card-eyebrow">Personal Snapshot</span>
+              <h3>Your Wellbeing Score</h3>
+            </div>
+            <span class="tier-badge tier-idle" id="tierBadge">Ready to Check</span>
+          </div>
+
+          <!-- Circular Progress Gauge SVG -->
+          <div class="gauge-stage">
+            <svg class="score-gauge" viewBox="0 0 260 184" aria-label="Wellbeing score circular gauge">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FB7185" />
+                  <stop offset="40%" stop-color="#FBBF24" />
+                  <stop offset="72%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#2DD4BF" />
+                </linearGradient>
+              </defs>
+              <!-- Subtle Inner Guide Arc -->
+              <path class="gauge-guide" d="M 53.9 155.7 A 81 81 0 1 1 206.1 155.7" fill="none" stroke-width="1.2" stroke-dasharray="2 5" />
+              <!-- Background Track Arc -->
+              <path class="gauge-track" d="M 39.8 160.8 A 96 96 0 1 1 220.2 160.8" fill="none" stroke-width="14" stroke-linecap="round" />
+              <!-- Active Score Arc -->
+              <path id="gaugeProgress" class="gauge-fill" d="M 39.8 160.8 A 96 96 0 1 1 220.2 160.8" fill="none" stroke="url(#gaugeGradient)" stroke-width="14" stroke-linecap="round" />
+              <!-- Clean Scale Ticks -->
+              <g class="gauge-ticks" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" text-anchor="middle">
+                <text x="23" y="169">0</text>
+                <text x="25" y="83">2</text>
+                <text x="87" y="22">4</text>
+                <text x="173" y="22">6</text>
+                <text x="235" y="83">8</text>
+                <text x="238" y="169">10</text>
+              </g>
+            </svg>
+
+            <div class="gauge-readout">
+              <div class="score-number-row">
+                <span id="scoreValue" class="score-number">--</span>
+                <span class="score-denom">/ 10</span>
+              </div>
+              <span id="scoreSublabel" class="score-sublabel">Tap &ldquo;Check My Wellbeing Score&rdquo; to see your result</span>
+            </div>
+          </div>
+
+          <!-- Friendly Comparison Strip -->
+          <div class="comparison-strip">
+            <div class="comp-item">
+              <div class="comp-head">
+                <svg viewBox="0 0 16 16" fill="none" class="icon-xs" aria-hidden="true">
+                  <path d="M2.5 13.5V9M8 13.5V5.5M13.5 13.5V2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="comp-label">Comparison With Other Students</span>
+              </div>
+              <span class="comp-val" id="percentileVal">—</span>
+            </div>
+            <div class="comp-item">
+              <div class="comp-head">
+                <svg viewBox="0 0 16 16" fill="none" class="icon-xs" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M5.5 8h5M8 5.5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="comp-label">Versus Typical Student</span>
+              </div>
+              <span class="comp-val" id="deltaMeanVal">6.23 typical</span>
+            </div>
+          </div>
+
+          <!-- Friendly Service Callout -->
+          <div id="apiErrorBox" class="api-error-box hidden" role="status"></div>
+        </article>
+
+        <!-- Habit Balance Radar Card -->
+        <article class="wellness-card radar-card">
+          <div class="section-head compact">
+            <div>
+              <span class="step-tag">Visual Balance</span>
+              <h3>Habit Balance Radar</h3>
+              <p>How your current routine compares with rested students</p>
+            </div>
+          </div>
+
+          <div class="radar-wrap">
+            <svg id="radarSvg" viewBox="0 0 340 272" class="radar-svg" aria-label="Habit Balance Radar Chart"></svg>
+          </div>
+
+          <div class="radar-legend">
+            <span><i class="r-dot r-you"></i>Your Routine</span>
+            <span><i class="r-dot r-thriving"></i>Rested Students</span>
+            <span><i class="r-dot r-median"></i>Typical Student</span>
+          </div>
+        </article>
+
+        <!-- Friendly Personal Wellbeing Insights -->
+        <article class="wellness-card insights-card">
+          <div class="section-head compact">
+            <div>
+              <span class="step-tag">Personalized Notes</span>
+              <h3>Wellbeing Insights</h3>
+              <p>Gentle takeaways based on the habits you entered</p>
+            </div>
+          </div>
+          <div id="wellbeingInsights" class="insights-list"></div>
+        </article>
+      </aside>
+    </div>
+
+    <!-- Check-In History -->
+    <section class="history-section">
+      <article class="wellness-card history-panel">
+        <div class="history-header">
+          <div class="history-title-group">
+            <svg viewBox="0 0 18 18" fill="none" class="history-icon" aria-hidden="true">
+              <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M9 5.5V9l2.4 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="history-title-row">
+                <h3>Your Recent Check-Ins</h3>
+                <span id="historyCount" class="count-badge">0</span>
+              </div>
+              <p>Compare earlier routines and click any card to load it again</p>
+            </div>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn-text">Clear History</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <div class="empty-state">Complete a check-in to save and compare your wellbeing scores over time.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container app-footer">
+    <span>MindPulse • Student Mental Wellbeing Assessment</span>
+    <span>Designed for calm daily reflection and healthy screen balance</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
